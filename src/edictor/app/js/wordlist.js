@@ -2430,10 +2430,12 @@ function highLight() {
           k = roots[j].dataset.value;
           textout = '';
           if (typeof WLS.etyma[k] != 'undefined' && WLS.etyma[k].length == 1){
-            textout = '<span class="cognate singleton">'+k+'</span>';
+            var cogHue = (Math.abs(k.split('').reduce(function(a,c){return a*31+c.charCodeAt(0)|0;},0)) * 137.508) % 360;
+            textout = '<span class="cognate singleton" style="background-color:hsl('+cogHue.toFixed(0)+',65%,78%)">'+k+'</span>';
           }
           else if (typeof WLS.etyma[k] != 'undefined'){
-            textout = '<span class="cognate">'+k+'<sup>'+WLS.etyma[k].length+'</sup></span>';
+            var cogHue = (Math.abs(k.split('').reduce(function(a,c){return a*31+c.charCodeAt(0)|0;},0)) * 137.508) % 360;
+            textout = '<span class="cognate" style="background-color:hsl('+cogHue.toFixed(0)+',65%,78%)">'+k+'<sup>'+WLS.etyma[k].length+'</sup></span>';
           }
           else {
             textout = '<span class="zero">'+k+'</span>';
